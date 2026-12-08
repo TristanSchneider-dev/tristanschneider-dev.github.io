@@ -1,0 +1,148 @@
+/* RCS viewer page, builds on the theme variables */
+
+.rcs-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.rcs-controls + .rcs-controls {
+    margin-bottom: 14px;
+}
+
+.rcs-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rcs-field > span:first-child {
+    color: var(--amber);
+}
+
+.rcs-field select {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    background-color: var(--bg);
+    border: 1px solid var(--green-dim);
+    padding: 3px 4px;
+}
+
+.rcs-field input[type="checkbox"] {
+    accent-color: var(--green);
+}
+
+.rcs-field input[type="range"] {
+    width: 110px;
+    accent-color: var(--green);
+}
+
+.rcs-elev {
+    min-width: 3.5em;
+    color: var(--green);
+}
+
+.rcs-btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 3px 10px;
+    color: var(--amber);
+    background-color: transparent;
+    border: 1px solid var(--amber);
+    cursor: pointer;
+}
+
+.rcs-btn:hover,
+.rcs-btn:focus-visible {
+    background-color: var(--amber);
+    color: #000000;
+}
+
+.rcs-btn-ref {
+    color: #a8b8ad;
+    border-color: #a8b8ad;
+}
+
+.rcs-btn-ref:hover,
+.rcs-btn-ref:focus-visible {
+    background-color: #a8b8ad;
+}
+
+.rcs-upload input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.rcs-filebtn {
+    padding: 3px 10px;
+    color: var(--green);
+    border: 1px solid var(--green-dim);
+    cursor: pointer;
+}
+
+.rcs-filebtn:hover,
+.rcs-upload input:focus-visible + .rcs-filebtn {
+    background-color: var(--green);
+    color: #000000;
+}
+
+.rcs-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.rcs-panel {
+    flex: 1 1 380px;
+    min-width: 0;
+    border: 1px solid var(--green-dim);
+    background-color: #000000;
+}
+
+.rcs-panel-title {
+    padding: 4px 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--green-dim);
+}
+
+.rcs-viewport,
+.rcs-polar {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+}
+
+.rcs-polar {
+    cursor: default;
+}
+
+.rcs-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    min-height: 4.35em;
+    padding: 5px 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre;
+    overflow: hidden;
+    border-top: 1px solid var(--green-dim);
+}
+
+.rcs-readout .rcs-now {
+    color: var(--green);
+}
+
+.rcs-readout .rcs-ref {
+    color: #a8b8ad;
+}

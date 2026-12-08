@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Browser tool that computes the radar cross section (RCS) of a 3D model and shows it as a live polar plot." />
+    <meta name="author" content="Tristan Schneider" />
+    <title>Radar Cross Section Viewer – Tristan Schneider</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="css/terminal.css" rel="stylesheet" />
+    <link href="css/radar.css" rel="stylesheet" />
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="wrapper">
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-head">
+        <h1 class="title">RCS Viewer</h1>
+        <p class="sub">Load a 3D model and see how a radar sees it. The camera is the radar.</p>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="rcs-controls">
+        <label class="rcs-field">
+            <span>model</span>
+            <select id="demo">
+                <option value="f117" selected>F-117A Nighthawk</option>
+                <option value="f4">F-4E Phantom II</option>
+                <option value="cube">cube 1 m</option>
+                <option value="plate">flat plate 1 m²</option>
+                <option value="cylinder">cylinder</option>
+                <option value="custom" disabled>uploaded file</option>
+            </select>
+        </label>
+        <label class="rcs-field rcs-upload">
+            <input id="file" type="file" accept=".stl,.obj,.glb" />
+            <span class="rcs-filebtn" title="STL, OBJ or GLB, units in metres">upload model</span>
+        </label>
+        <button id="pin" type="button" class="rcs-btn rcs-btn-ref" title="Keep the current model as dashed outline in the plot">pin as reference</button>
+        <button id="clearref" type="button" class="rcs-btn rcs-btn-ref" hidden>clear</button>
+    </div>
+    <div class="rcs-controls">
+        <label class="rcs-field">
+            <input id="autorotate" type="checkbox" checked />
+            <span>auto-rotate</span>
+        </label>
+        <label class="rcs-field">
+            <span>elevation</span>
+            <input id="elev" type="range" min="-60" max="60" step="1" value="-10" />
+            <output id="elevout" class="rcs-elev">-10°</output>
+        </label>
+        <button id="radarview" type="button" class="rcs-btn" title="Ground radar: 10° below the target">radar view</button>
+    </div>
+
+    <div class="rcs-stage">
+        <div class="rcs-panel">
+            <div class="rcs-panel-title">view // radar position</div>
+            <div id="viewport" class="rcs-viewport"></div>
+        </div>
+        <div class="rcs-panel">
+            <div class="rcs-panel-title">rcs // azimuth cut [dBsm]</div>
+            <canvas id="polar" class="rcs-polar"></canvas>
+            <div id="readout" class="rcs-readout"></div>
+        </div>
+    </div>
+
+    <div class="card rcs-notes">
+        <h2>How it works</h2>
+        <p>
+            The model is viewed by a 10 GHz radar; file units are read as metres, +Z is the front and +Y is up. Every triangle facing the radar reflects
+            according to Physical Optics; all reflections are summed with their phase, so facets interfere like in
+            a real measurement. The polar plot is a top view (0° = front) at the camera's current elevation, the
+            amber needle shows where the radar is looking from. To compare two models, pin one as
+            reference (e.g. the F-4) and then select another (e.g. the F-117); the pinned curve stays in the plot as a
+            dashed outline. Below the plot each value is translated into a metal sphere with the same RCS
+            (σ = π r², valid for spheres much larger than the 3 cm wavelength), so −30 dBsm is roughly a golf ball. The camera starts 10° below the aircraft, like a ground radar; from above
+            the comparison looks quite different. Large models are smoothed with a sliding median
+            of up to 4°, since their lobes are far narrower than a pixel. Single bounce only, no shadowing, no polarisation.
+            The aircraft are self-built low-poly outer hulls: they show the effect of the shape alone, without
+            radar-absorbing coating, intakes or cockpit.
+        </p>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+</div>
+
+<script src="js/scripts.js"></script>
+<script type="module" src="js/radar.js"></script>
+</body>
+</html>
